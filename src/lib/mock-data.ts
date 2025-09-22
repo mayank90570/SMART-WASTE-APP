@@ -74,6 +74,42 @@ export const dustbins: Dustbin[] = [
     waste: { wet: 20, dry: 80 },
     complaints: 0,
   },
+  {
+    id: 'DB-009',
+    street: '888 Spruce St, Metro Area',
+    location: { lat: 34.06, lng: -118.25 },
+    fillLevel: 78,
+    lastCollection: formatISO(subHours(new Date(), 22)),
+    waste: { wet: 65, dry: 35 },
+    complaints: 0
+  },
+  {
+    id: 'DB-010',
+    street: '999 Redwood Ave, Metro Area',
+    location: { lat: 34.048, lng: -118.248 },
+    fillLevel: 55,
+    lastCollection: formatISO(subHours(new Date(), 10)),
+    waste: { wet: 45, dry: 55 },
+    complaints: 0
+  },
+  {
+    id: 'DB-011',
+    street: '111 Sequoia Ln, Suburbia',
+    location: { lat: 34.045, lng: -118.235 },
+    fillLevel: 88,
+    lastCollection: formatISO(subHours(new Date(), 30)),
+    waste: { wet: 70, dry: 30 },
+    complaints: 1
+  },
+  {
+    id: 'DB-012',
+    street: '222 Cypress Rd, Suburbia',
+    location: { lat: 34.058, lng: -118.238 },
+    fillLevel: 15,
+    lastCollection: formatISO(subHours(new Date(), 3)),
+    waste: { wet: 25, dry: 75 },
+    complaints: 0
+  }
 ];
 
 export const leaderboardData = [
@@ -109,4 +145,5 @@ export const complaintsData = [
     { id: 'C-004', dustbinId: 'DB-007', complaint: 'Needs immediate collection.', status: 'Pending' },
     { id: 'C-005', dustbinId: 'DB-007', complaint: 'Animals are scattering the waste.', status: 'Pending' },
     { id: 'C-006', dustbinId: 'DB-007', complaint: 'Another complaint for DB-007.', status: 'Resolved' },
+    { id: 'C-007', dustbinId: 'DB-011', complaint: 'The sensor seems to be faulty, it always shows full.', status: 'Pending' },
 ];
