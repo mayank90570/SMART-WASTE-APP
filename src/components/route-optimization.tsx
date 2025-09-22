@@ -1,10 +1,9 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState, useFormStatus } from "react";
 import { getOptimizedRoute, type ActionState } from "@/app/actions/optimize-routes";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { Loader2, Zap, Route, Clock, Trash } from "lucide-react";
 
 const initialState: ActionState = {
@@ -33,7 +32,7 @@ function SubmitButton() {
 }
 
 export function RouteOptimization() {
-  const [state, formAction] = useFormState(getOptimizedRoute, initialState);
+  const [state, formAction] = useActionState(getOptimizedRoute, initialState);
 
   return (
     <div className="p-4">
