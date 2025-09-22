@@ -1,3 +1,5 @@
+import type { OptimizeRoutesOutput } from "@/ai/flows/optimize-garbage-collection-routes";
+
 export type Dustbin = {
   id: string;
   street: string;
@@ -14,12 +16,7 @@ export type Dustbin = {
   complaints: number;
 };
 
-export type OptimizedRoute = {
-  dustbinId: string;
-  latitude: number;
-  longitude: number;
-  fillPercentage: number;
-}[];
+export type OptimizedRoute = OptimizeRoutesOutput['optimizedRoute'];
 
 export type Complaint = {
   id: string;

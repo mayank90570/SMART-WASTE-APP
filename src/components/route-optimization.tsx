@@ -1,11 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { useFormStatus } from "react-dom";
 import { getOptimizedRoute, type ActionState } from "@/app/actions/optimize-routes";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2, Zap, Route, Clock, Trash } from "lucide-react";
+import type { OptimizeRoutesOutput } from "@/ai/flows/optimize-garbage-collection-routes";
 
 const initialState: ActionState = {
   data: null,
@@ -32,8 +33,20 @@ function SubmitButton() {
   );
 }
 
-export function RouteOptimization() {
+type RouteOptimizationProps = {
+    onRouteGenerated: (route: OptimizeRoutesOutput['optimizedRoute'] | null) => void;
+}
+
+export function RouteOptimization({ onRouteGenerated }: RouteOptimizationProps) {
   const [state, formAction] = useActionState(getOptimizedRoute, initialState);
+
+  useEffect(() => {
+    if (state.data) {
+        onRouteGenerated(state.data.optimizedRoute);
+    } else {
+        onRouteGenerated(null);
+    }
+  }, [state.data, onRouteGenerated]);
 
   return (
     <div className="p-4">

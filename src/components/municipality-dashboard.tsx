@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { dustbins as initialDustbins, complaintsData as initialComplaints } from "@/lib/mock-data";
 import type { Dustbin, Complaint } from "@/lib/types";
+import type { OptimizeRoutesOutput } from "@/ai/flows/optimize-garbage-collection-routes";
 import { MapView } from "@/components/map-view";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DustbinDetails } from "@/components/dustbin-details";
@@ -10,9 +11,10 @@ import { RouteOptimization } from "@/components/route-optimization";
 import { AnalyticsCharts } from "@/components/analytics-charts";
 
 export function MunicipalityDashboard() {
-  const [dustbins, setDustbins] = useState<Dustbin[]>(initialDustbins);
+  const [dustbins] = useState<Dustbin[]>(initialDustbins);
   const [selectedDustbin, setSelectedDustbin] = useState<Dustbin | null>(initialDustbins[0] || null);
   const [complaints, setComplaints] = useState<Complaint[]>(initialComplaints);
+  const [optimizedRoute, setOptimizedRoute] = useState<OptimizeRoutesOutput['optimizedRoute'] | null>(null);
 
   const handleResolveComplaint = (complaintId: string) => {
     setComplaints(prevComplaints =>
@@ -44,7 +46,7 @@ export function MunicipalityDashboard() {
               />
             </TabsContent>
             <TabsContent value="ai-route">
-              <RouteOptimization />
+              <RouteOptimization onRouteGenerated={setOptimizedRoute} />
             </TabsContent>
             <TabsContent value="analytics">
                 <AnalyticsCharts />
@@ -57,7 +59,7 @@ export function MunicipalityDashboard() {
           dustbins={dustbins}
           onMarkerClick={handleSelectDustbin}
           selectedDustbin={selectedDustbin}
-          optimizedRoute={null} // This can be wired up to the RouteOptimization component state
+          optimizedRoute={optimizedRoute}
         />
       </div>
     </div>

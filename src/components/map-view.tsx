@@ -1,13 +1,16 @@
 "use client";
 
 import { APIProvider, Map, AdvancedMarker, Pin } from "@vis.gl/react-google-maps";
-import type { Dustbin, OptimizedRoute } from "@/lib/types";
+import { useEffect, useState } from "react";
+import type { Dustbin } from "@/lib/types";
+import { Polyline } from "@/components/polyline";
+import type { OptimizeRoutesOutput } from "@/ai/flows/optimize-garbage-collection-routes";
 
 type MapViewProps = {
   dustbins: Dustbin[];
   onMarkerClick: (dustbin: Dustbin) => void;
   selectedDustbin: Dustbin | null;
-  optimizedRoute: OptimizedRoute | null;
+  optimizedRoute: OptimizeRoutesOutput['optimizedRoute'] | null;
 };
 
 const getPinColor = (fillLevel: number) => {
@@ -17,8 +20,22 @@ const getPinColor = (fillLevel: number) => {
 };
 
 export function MapView({ dustbins, onMarkerClick, selectedDustbin, optimizedRoute }: MapViewProps) {
-  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
-  const mapId = "ecotrack_map_light";
+  const [apiKey, setApiKey] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    // API key is now read from a client-side environment variable.
+    // This avoids server/client mismatches.
+    setApiKey(process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY);
+  }, []);
+
+  if (apiKey === undefined) {
+    // Show a loading state while waiting for the key
+    return (
+        <div className="flex h-full items-center justify-center bg-muted">
+            <p>Loading map...</p>
+        </div>
+    );
+  }
 
   if (!apiKey || apiKey === "YOUR_GOOGLE_MAPS_API_KEY") {
     return (
@@ -43,7 +60,7 @@ export function MapView({ dustbins, onMarkerClick, selectedDustbin, optimizedRou
       <Map
         defaultCenter={center}
         defaultZoom={14}
-        mapId={mapId}
+        mapId="ecotrack_map_light"
         gestureHandling={'greedy'}
         disableDefaultUI={true}
         className="w-full h-full"
@@ -63,6 +80,12 @@ export function MapView({ dustbins, onMarkerClick, selectedDustbin, optimizedRou
              />
           </AdvancedMarker>
         ))}
+
+        {optimizedRoute && (
+            <Polyline 
+                path={optimizedRoute.map(stop => ({ lat: stop.latitude, lng: stop.longitude }))}
+            />
+        )}
       </Map>
     </APIProvider>
   );
