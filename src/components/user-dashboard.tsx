@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -31,16 +31,23 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { currentUser, leaderboardData } from "@/lib/mock-data";
-import { QrCode, Star, Trophy, Trash2, Send, Award } from "lucide-react";
+import { QrCode, Star, Trophy, Trash2, Send, Award, Video, CheckCircle } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Input } from "./ui/input";
+import { Alert, AlertTitle, AlertDescription } from "./ui/alert";
 
 export function UserDashboard() {
   const { toast } = useToast();
   const [scans, setScans] = useState(currentUser.scansToday);
   const [points, setPoints] = useState(currentUser.points);
   const [fillLevel, setFillLevel] = useState<number | null>(null);
+  
+  const [isScannerOpen, setIsScannerOpen] = useState(false);
+  const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
+  const [scanCompleted, setScanCompleted] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
 
   useEffect(() => {
     // Set initial value on client only
@@ -52,6 +59,47 @@ export function UserDashboard() {
     }, 5000);
     return () => clearInterval(interval);
   }, []);
+
+  useEffect(() => {
+    if (isScannerOpen) {
+      const getCameraPermission = async () => {
+        // Reset states
+        setHasCameraPermission(null);
+        setScanCompleted(false);
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+          setHasCameraPermission(true);
+          if (videoRef.current) {
+            videoRef.current.srcObject = stream;
+          }
+           // Simulate scanning after 2 seconds
+          setTimeout(() => {
+            handleQrScan();
+            setScanCompleted(true);
+            if (videoRef.current && videoRef.current.srcObject) {
+              const tracks = (videoRef.current.srcObject as MediaStream).getTracks();
+              tracks.forEach(track => track.stop());
+              videoRef.current.srcObject = null;
+            }
+          }, 2000);
+
+        } catch (error) {
+          console.error('Error accessing camera:', error);
+          setHasCameraPermission(false);
+        }
+      };
+
+      getCameraPermission();
+    } else {
+        // Cleanup when dialog is closed
+        if (videoRef.current && videoRef.current.srcObject) {
+            const tracks = (videoRef.current.srcObject as MediaStream).getTracks();
+            tracks.forEach(track => track.stop());
+        }
+    }
+  }, [isScannerOpen]);
+
 
   const handleQrScan = () => {
     if (scans >= 2) {
@@ -123,9 +171,51 @@ export function UserDashboard() {
             </p>
           </CardContent>
            <div className="p-6 pt-0">
-             <Button className="w-full" onClick={handleQrScan}>
-              <QrCode className="mr-2 h-4 w-4" /> Scan QR Code
-            </Button>
+             <Dialog open={isScannerOpen} onOpenChange={setIsScannerOpen}>
+                <DialogTrigger asChild>
+                    <Button className="w-full">
+                        <QrCode className="mr-2 h-4 w-4" /> Scan QR Code
+                    </Button>
+                </DialogTrigger>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Scan QR Code</DialogTitle>
+                         <DialogDescription>
+                            {scanCompleted ? "Scan successful!" : "Position the dustbin's QR code within the frame."}
+                        </DialogDescription>
+                    </DialogHeader>
+                    <div className="relative flex items-center justify-center rounded-md border bg-muted aspect-video">
+                       {scanCompleted ? (
+                           <div className="flex flex-col items-center gap-4 text-center p-8">
+                                <CheckCircle className="h-16 w-16 text-green-500"/>
+                                <p className="text-lg font-medium">Now throw your waste</p>
+                           </div>
+                       ) : (
+                            <>
+                                <video ref={videoRef} className="w-full aspect-video rounded-md" autoPlay muted playsInline />
+                                {hasCameraPermission === null && (
+                                    <div className="absolute inset-0 flex items-center justify-center bg-black/50 text-white">
+                                        <p>Requesting camera access...</p>
+                                    </div>
+                                )}
+                            </>
+                       )}
+                    </div>
+                     {hasCameraPermission === false && (
+                        <Alert variant="destructive">
+                            <AlertTitle>Camera Access Denied</AlertTitle>
+                            <AlertDescription>
+                                Please enable camera permissions in your browser settings to use this feature.
+                            </AlertDescription>
+                        </Alert>
+                    )}
+                    <DialogFooter>
+                        <DialogClose asChild>
+                            <Button variant="outline">Close</Button>
+                        </DialogClose>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
            </div>
         </Card>
         
