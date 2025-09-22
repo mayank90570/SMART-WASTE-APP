@@ -41,7 +41,7 @@ export function MunicipalityDashboard() {
             <TabsContent value="details">
               <DustbinDetails 
                 dustbin={selectedDustbin}
-                complaints={complaints}
+                complaints={complaints.filter(c => c.dustbinId === selectedDustbin?.id)}
                 onResolveComplaint={handleResolveComplaint}
               />
             </TabsContent>
