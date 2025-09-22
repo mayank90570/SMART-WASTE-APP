@@ -20,13 +20,13 @@ export function MapView({ dustbins, onMarkerClick, selectedDustbin, optimizedRou
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
   const mapId = "ecotrack_map_light";
 
-  if (!apiKey) {
+  if (!apiKey || apiKey === "YOUR_GOOGLE_MAPS_API_KEY") {
     return (
       <div className="flex h-full items-center justify-center bg-muted">
         <div className="text-center p-4">
           <h2 className="text-lg font-semibold">Google Maps API Key Missing</h2>
           <p className="text-muted-foreground">
-            Please add your Google Maps API key to a `.env.local` file to display the map.
+            Please add your Google Maps API key to the `.env.local` file to display the map.
           </p>
         </div>
       </div>
