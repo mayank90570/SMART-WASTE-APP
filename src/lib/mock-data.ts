@@ -47,6 +47,33 @@ export const dustbins: Dustbin[] = [
     waste: { wet: 55, dry: 45 },
     complaints: 0,
   },
+  {
+    id: 'DB-006',
+    street: '33 Cedar Dr, Eco City',
+    location: { lat: 34.056235, lng: -118.241683 },
+    fillLevel: 60,
+    lastCollection: formatISO(subHours(new Date(), 12)),
+    waste: { wet: 40, dry: 60 },
+    complaints: 0,
+  },
+  {
+    id: 'DB-007',
+    street: '555 Elm St, Eco City',
+    location: { lat: 34.050235, lng: -118.240683 },
+    fillLevel: 98,
+    lastCollection: formatISO(subHours(new Date(), 48)),
+    waste: { wet: 80, dry: 20 },
+    complaints: 3,
+  },
+  {
+    id: 'DB-008',
+    street: '777 Willow Way, Eco City',
+    location: { lat: 34.057235, lng: -118.248683 },
+    fillLevel: 30,
+    lastCollection: formatISO(subHours(new Date(), 4)),
+    waste: { wet: 20, dry: 80 },
+    complaints: 0,
+  },
 ];
 
 export const leaderboardData = [
@@ -74,3 +101,12 @@ export const currentUser = {
   points: 1150,
   scansToday: 0
 };
+
+export const complaintsData = [
+    { id: 'C-001', dustbinId: 'DB-001', complaint: 'Dustbin is overflowing since yesterday.', status: 'Pending' },
+    { id: 'C-002', dustbinId: 'DB-003', complaint: 'The lid is broken.', status: 'Pending' },
+    { id: 'C-003', dustbinId: 'DB-003', complaint: 'Smell is unbearable.', status: 'Resolved' },
+    { id: 'C-004', dustbinId: 'DB-007', complaint: 'Needs immediate collection.', status: 'Pending' },
+    { id: 'C-005', dustbinId: 'DB-007', complaint: 'Animals are scattering the waste.', status: 'Pending' },
+    { id: 'C-006', dustbinId: 'DB-007', complaint: 'Another complaint for DB-007.', status: 'Resolved' },
+];

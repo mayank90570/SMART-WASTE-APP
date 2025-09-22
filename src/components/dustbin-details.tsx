@@ -1,14 +1,20 @@
 import type { Dustbin } from "@/lib/types";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { formatDistanceToNow } from "date-fns";
-import { MapPin, AlertCircle, Clock, Trash2 } from "lucide-react";
+import { MapPin, AlertCircle, Clock, Trash2, Truck, MessageSquare, CheckCircle } from "lucide-react";
+import { Button } from "./ui/button";
+import { useToast } from "@/hooks/use-toast";
+import { complaintsData } from "@/lib/mock-data";
+import { Badge } from "./ui/badge";
 
 type DustbinDetailsProps = {
   dustbin: Dustbin | null;
 };
 
 export function DustbinDetails({ dustbin }: DustbinDetailsProps) {
+  const { toast } = useToast();
+
   if (!dustbin) {
     return (
       <div className="p-8 text-center text-muted-foreground">
@@ -18,6 +24,14 @@ export function DustbinDetails({ dustbin }: DustbinDetailsProps) {
   }
 
   const isOverflowing = dustbin.fillLevel >= 80;
+  const dustbinComplaints = complaintsData.filter(c => c.dustbinId === dustbin.id);
+
+  const handleDispatch = () => {
+    toast({
+      title: "Truck Dispatched",
+      description: `A collection truck has been dispatched to Dustbin ${dustbin.id}.`,
+    });
+  }
 
   return (
     <div className="p-4 space-y-4">
@@ -51,11 +65,45 @@ export function DustbinDetails({ dustbin }: DustbinDetailsProps) {
               <span className="text-muted-foreground flex items-center gap-2"><Trash2 className="h-4 w-4"/>Wet/Dry Ratio</span>
               <span>{dustbin.waste.wet}% / {dustbin.waste.dry}%</span>
             </div>
-             <div className="flex justify-between">
-              <span className="text-muted-foreground flex items-center gap-2"><AlertCircle className="h-4 w-4"/>Pending Complaints</span>
-              <span>{dustbin.complaints}</span>
-            </div>
           </div>
+        </CardContent>
+        <CardFooter>
+            <Button className="w-full" onClick={handleDispatch}>
+                <Truck className="mr-2 h-4 w-4" />
+                Dispatch Truck
+            </Button>
+        </CardFooter>
+      </Card>
+      
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-xl">
+            <MessageSquare className="h-5 w-5" />
+            <span>Complaints ({dustbinComplaints.length})</span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          {dustbinComplaints.length > 0 ? (
+            <div className="space-y-4">
+              {dustbinComplaints.map(c => (
+                <div key={c.id} className="p-3 rounded-md border bg-muted/50">
+                    <div className="flex justify-between items-start">
+                        <p className="text-sm text-foreground/90 mb-2">{c.complaint}</p>
+                         <Badge variant={c.status === 'Pending' ? 'destructive' : 'secondary'}>{c.status}</Badge>
+                    </div>
+                   
+                    {c.status === 'Pending' && (
+                        <Button size="sm" variant="outline">
+                            <CheckCircle className="mr-2 h-4 w-4"/>
+                            Mark as Resolved
+                        </Button>
+                    )}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-muted-foreground text-center py-4">No complaints for this dustbin.</p>
+          )}
         </CardContent>
       </Card>
     </div>
