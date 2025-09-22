@@ -13,7 +13,6 @@ export type Dustbin = {
     wet: number; // percentage
     dry: number; // percentage
   };
-  complaints: number;
 };
 
 export type OptimizedRoute = OptimizeRoutesOutput['optimizedRoute'];

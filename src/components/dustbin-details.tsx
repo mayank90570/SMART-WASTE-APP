@@ -6,7 +6,6 @@ import { MapPin, AlertCircle, Clock, Trash2, Truck, MessageSquare, CheckCircle, 
 import { Button } from "./ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Badge } from "./ui/badge";
-import { useState } from "react";
 
 type DustbinDetailsProps = {
   dustbin: Dustbin | null;
@@ -16,7 +15,6 @@ type DustbinDetailsProps = {
 
 export function DustbinDetails({ dustbin, complaints, onResolveComplaint }: DustbinDetailsProps) {
   const { toast } = useToast();
-  const [_, setForceRender] = useState(0);
 
   if (!dustbin) {
     return (
@@ -39,9 +37,6 @@ export function DustbinDetails({ dustbin, complaints, onResolveComplaint }: Dust
       title: "Complaint Resolved",
       description: "The complaint has been marked as resolved.",
     });
-    // This is a workaround to force a re-render as the parent state update might not be enough
-    // if the dustbin object itself doesn't change.
-    setForceRender(Math.random()); 
   };
 
   const isOverflowing = dustbin.fillLevel >= 80;

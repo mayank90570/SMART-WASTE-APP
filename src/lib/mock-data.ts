@@ -9,7 +9,6 @@ export const dustbins: Dustbin[] = [
     fillLevel: 85,
     lastCollection: formatISO(subHours(new Date(), 28)),
     waste: { wet: 60, dry: 40 },
-    complaints: 1,
   },
   {
     id: 'DB-002',
@@ -18,7 +17,6 @@ export const dustbins: Dustbin[] = [
     fillLevel: 45,
     lastCollection: formatISO(subHours(new Date(), 8)),
     waste: { wet: 50, dry: 50 },
-    complaints: 0,
   },
   {
     id: 'DB-003',
@@ -27,7 +25,6 @@ export const dustbins: Dustbin[] = [
     fillLevel: 92,
     lastCollection: formatISO(subHours(new Date(), 36)),
     waste: { wet: 70, dry: 30 },
-    complaints: 2,
   },
   {
     id: 'DB-004',
@@ -36,7 +33,6 @@ export const dustbins: Dustbin[] = [
     fillLevel: 20,
     lastCollection: formatISO(subHours(new Date(), 2)),
     waste: { wet: 30, dry: 70 },
-    complaints: 0,
   },
   {
     id: 'DB-005',
@@ -45,7 +41,6 @@ export const dustbins: Dustbin[] = [
     fillLevel: 75,
     lastCollection: formatISO(subHours(new Date(), 20)),
     waste: { wet: 55, dry: 45 },
-    complaints: 0,
   },
   {
     id: 'DB-006',
@@ -54,7 +49,6 @@ export const dustbins: Dustbin[] = [
     fillLevel: 60,
     lastCollection: formatISO(subHours(new Date(), 12)),
     waste: { wet: 40, dry: 60 },
-    complaints: 0,
   },
   {
     id: 'DB-007',
@@ -63,7 +57,6 @@ export const dustbins: Dustbin[] = [
     fillLevel: 98,
     lastCollection: formatISO(subHours(new Date(), 48)),
     waste: { wet: 80, dry: 20 },
-    complaints: 3,
   },
   {
     id: 'DB-008',
@@ -72,7 +65,6 @@ export const dustbins: Dustbin[] = [
     fillLevel: 30,
     lastCollection: formatISO(subHours(new Date(), 4)),
     waste: { wet: 20, dry: 80 },
-    complaints: 0,
   },
   {
     id: 'DB-009',
@@ -81,7 +73,6 @@ export const dustbins: Dustbin[] = [
     fillLevel: 78,
     lastCollection: formatISO(subHours(new Date(), 22)),
     waste: { wet: 65, dry: 35 },
-    complaints: 0
   },
   {
     id: 'DB-010',
@@ -90,7 +81,6 @@ export const dustbins: Dustbin[] = [
     fillLevel: 55,
     lastCollection: formatISO(subHours(new Date(), 10)),
     waste: { wet: 45, dry: 55 },
-    complaints: 0
   },
   {
     id: 'DB-011',
@@ -99,7 +89,6 @@ export const dustbins: Dustbin[] = [
     fillLevel: 88,
     lastCollection: formatISO(subHours(new Date(), 30)),
     waste: { wet: 70, dry: 30 },
-    complaints: 1
   },
   {
     id: 'DB-012',
@@ -108,7 +97,6 @@ export const dustbins: Dustbin[] = [
     fillLevel: 15,
     lastCollection: formatISO(subHours(new Date(), 3)),
     waste: { wet: 25, dry: 75 },
-    complaints: 0
   }
 ];
 
@@ -139,11 +127,11 @@ export const currentUser = {
 };
 
 export const complaintsData = [
-    { id: 'C-001', dustbinId: 'DB-001', complaint: 'Dustbin is overflowing since yesterday.', status: 'Pending' },
-    { id: 'C-002', dustbinId: 'DB-003', complaint: 'The lid is broken.', status: 'Pending' },
-    { id: 'C-003', dustbinId: 'DB-003', complaint: 'Smell is unbearable.', status: 'Resolved' },
-    { id: 'C-004', dustbinId: 'DB-007', complaint: 'Needs immediate collection.', status: 'Pending' },
-    { id: 'C-005', dustbinId: 'DB-007', complaint: 'Animals are scattering the waste.', status: 'Pending' },
-    { id: 'C-006', dustbinId: 'DB-007', complaint: 'Another complaint for DB-007.', status: 'Resolved' },
-    { id: 'C-007', dustbinId: 'DB-011', complaint: 'The sensor seems to be faulty, it always shows full.', status: 'Pending' },
+    { id: 'C-001', dustbinId: 'DB-001', complaint: 'Dustbin is overflowing since yesterday.', status: 'Pending' as 'Pending' | 'Resolved' },
+    { id: 'C-002', dustbinId: 'DB-003', complaint: 'The lid is broken.', status: 'Pending' as 'Pending' | 'Resolved' },
+    { id: 'C-003', dustbinId: 'DB-003', complaint: 'Smell is unbearable.', status: 'Resolved' as 'Pending' | 'Resolved' },
+    { id: 'C-004', dustbinId: 'DB-007', complaint: 'Needs immediate collection.', status: 'Pending' as 'Pending' | 'Resolved' },
+    { id: 'C-005', dustbinId: 'DB-007', complaint: 'Animals are scattering the waste.', status: 'Pending' as 'Pending' | 'Resolved' },
+    { id: 'C-006', dustbinId: 'DB-007', complaint: 'Another complaint for DB-007.', status: 'Resolved' as 'Pending' | 'Resolved' },
+    { id: 'C-007', dustbinId: 'DB-011', complaint: 'The sensor seems to be faulty, it always shows full.', status: 'Pending' as 'Pending' | 'Resolved' },
 ];
