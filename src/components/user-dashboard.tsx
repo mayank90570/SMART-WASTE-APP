@@ -30,8 +30,8 @@ import {
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { currentUser, leaderboardData, complaintsData } from "@/lib/mock-data";
-import { QrCode, Star, Trophy, Trash2, Send, Award, Video, CheckCircle } from "lucide-react";
+import { currentUser, leaderboardData as initialLeaderboardData, complaintsData } from "@/lib/mock-data";
+import { QrCode, Star, Trophy, Trash2, Send, Award, CheckCircle } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Input } from "./ui/input";
@@ -41,6 +41,7 @@ export function UserDashboard() {
   const { toast } = useToast();
   const [scans, setScans] = useState(currentUser.scansToday);
   const [points, setPoints] = useState(currentUser.points);
+  const [leaderboard, setLeaderboard] = useState(initialLeaderboardData);
   const [fillLevel, setFillLevel] = useState<number | null>(null);
   
   const [isScannerOpen, setIsScannerOpen] = useState(false);
@@ -114,6 +115,15 @@ export function UserDashboard() {
       const newPoints = points + 10;
       setScans(newScans);
       setPoints(newPoints);
+      
+      setLeaderboard(prevLeaderboard => {
+        const updatedLeaderboard = prevLeaderboard.map(item => 
+          item.household === 'Your Household' ? { ...item, points: newPoints } : item
+        );
+        updatedLeaderboard.sort((a, b) => b.points - a.points);
+        return updatedLeaderboard.map((item, index) => ({ ...item, rank: index + 1 }));
+      });
+
       toast({
         title: "Scan Successful!",
         description: `You've earned 10 points. Total scans today: ${newScans}`,
@@ -131,14 +141,13 @@ export function UserDashboard() {
       return;
     }
     
-    // This is a mock implementation. In a real app, this would be an API call.
     const newComplaint = {
       id: `C-00${complaintsData.length + 1}`,
       dustbinId: "DB-002",
       complaint: complaintText,
       status: 'Pending' as 'Pending' | 'Resolved',
     };
-    complaintsData.push(newComplaint); // Note: This only works for mock data.
+    complaintsData.push(newComplaint);
     setComplaintText("");
 
     toast({
@@ -256,7 +265,7 @@ export function UserDashboard() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {leaderboardData.map((item) => {
+                {leaderboard.map((item) => {
                   const avatar = PlaceHolderImages.find(img => img.id === item.avatarId);
                   return (
                     <TableRow key={item.rank} className={item.household === 'Your Household' ? 'bg-accent/20' : ''}>
@@ -335,3 +344,5 @@ export function UserDashboard() {
     </div>
   );
 }
+
+    
