@@ -1,0 +1,76 @@
+import { addDays, subHours, formatISO } from 'date-fns';
+import type { Dustbin } from './types';
+
+export const dustbins: Dustbin[] = [
+  {
+    id: 'DB-001',
+    street: '123 Green St, Eco City',
+    location: { lat: 34.052235, lng: -118.243683 },
+    fillLevel: 85,
+    lastCollection: formatISO(subHours(new Date(), 28)),
+    waste: { wet: 60, dry: 40 },
+    complaints: 1,
+  },
+  {
+    id: 'DB-002',
+    street: '456 Oak Ave, Eco City',
+    location: { lat: 34.053235, lng: -118.244683 },
+    fillLevel: 45,
+    lastCollection: formatISO(subHours(new Date(), 8)),
+    waste: { wet: 50, dry: 50 },
+    complaints: 0,
+  },
+  {
+    id: 'DB-003',
+    street: '789 Pine Ln, Eco City',
+    location: { lat: 34.051235, lng: -118.245683 },
+    fillLevel: 92,
+    lastCollection: formatISO(subHours(new Date(), 36)),
+    waste: { wet: 70, dry: 30 },
+    complaints: 2,
+  },
+  {
+    id: 'DB-004',
+    street: '101 Maple Rd, Eco City',
+    location: { lat: 34.054235, lng: -118.242683 },
+    fillLevel: 20,
+    lastCollection: formatISO(subHours(new Date(), 2)),
+    waste: { wet: 30, dry: 70 },
+    complaints: 0,
+  },
+  {
+    id: 'DB-005',
+    street: '212 Birch Blvd, Eco City',
+    location: { lat: 34.055235, lng: -118.246683 },
+    fillLevel: 75,
+    lastCollection: formatISO(subHours(new Date(), 20)),
+    waste: { wet: 55, dry: 45 },
+    complaints: 0,
+  },
+];
+
+export const leaderboardData = [
+  { rank: 1, household: 'The Greens', points: 1250, avatarId: 'user-avatar-1' },
+  { rank: 2, household: 'Eco Warriors', points: 1180, avatarId: 'user-avatar-2' },
+  { rank: 3, household: 'Your Household', points: 1150, avatarId: 'current-user-avatar' },
+  { rank: 4, household: 'Recycle Rovers', points: 1050, avatarId: 'user-avatar-3' },
+  { rank: 5, household: 'Planet Protectors', points: 980, avatarId: 'user-avatar-4' },
+];
+
+export const analyticsData = {
+    wasteComposition: [
+        { name: 'Wet Waste', value: 4500, fill: 'var(--color-chart-1)' },
+        { name: 'Dry Waste', value: 3200, fill: 'var(--color-chart-2)' },
+    ],
+    dailyStats: Array.from({ length: 7 }, (_, i) => ({
+        date: formatISO(addDays(new Date(), i - 6), { representation: 'date' }),
+        'Overflows': Math.floor(Math.random() * 5),
+        'Complaints': Math.floor(Math.random() * 8),
+    }))
+};
+
+export const currentUser = {
+  name: 'Alex Doe',
+  points: 1150,
+  scansToday: 0
+};
