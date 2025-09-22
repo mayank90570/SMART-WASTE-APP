@@ -20,3 +20,10 @@ export type OptimizedRoute = {
   longitude: number;
   fillPercentage: number;
 }[];
+
+export type Complaint = {
+  id: string;
+  dustbinId: string;
+  complaint: string;
+  status: 'Pending' | 'Resolved';
+};

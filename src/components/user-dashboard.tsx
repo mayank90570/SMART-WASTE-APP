@@ -30,7 +30,7 @@ import {
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { currentUser, leaderboardData } from "@/lib/mock-data";
+import { currentUser, leaderboardData, complaintsData } from "@/lib/mock-data";
 import { QrCode, Star, Trophy, Trash2, Send, Award, Video, CheckCircle } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -47,6 +47,7 @@ export function UserDashboard() {
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const [scanCompleted, setScanCompleted] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [complaintText, setComplaintText] = useState("");
 
 
   useEffect(() => {
@@ -121,10 +122,29 @@ export function UserDashboard() {
   };
 
   const handleComplaintSubmit = () => {
-     toast({
-        title: "Complaint Submitted",
-        description: "Thank you for your feedback. We will look into it shortly.",
+     if (complaintText.trim() === "") {
+      toast({
+        variant: "destructive",
+        title: "Empty Complaint",
+        description: "Please describe the issue before submitting.",
       });
+      return;
+    }
+    
+    // This is a mock implementation. In a real app, this would be an API call.
+    const newComplaint = {
+      id: `C-00${complaintsData.length + 1}`,
+      dustbinId: "DB-002",
+      complaint: complaintText,
+      status: 'Pending' as 'Pending' | 'Resolved',
+    };
+    complaintsData.push(newComplaint); // Note: This only works for mock data.
+    setComplaintText("");
+
+    toast({
+      title: "Complaint Submitted",
+      description: "Thank you for your feedback. We will look into it shortly.",
+    });
   }
 
   return (
@@ -293,7 +313,13 @@ export function UserDashboard() {
                    </div>
                    <div className="grid gap-2">
                         <label htmlFor="complaint">Complaint Details</label>
-                        <Textarea id="complaint" placeholder="Please describe the issue in detail." rows={4} />
+                        <Textarea 
+                          id="complaint" 
+                          placeholder="Please describe the issue in detail." 
+                          rows={4} 
+                          value={complaintText}
+                          onChange={(e) => setComplaintText(e.target.value)}
+                        />
                    </div>
                 </div>
                 <DialogFooter>

@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { dustbins } from "@/lib/mock-data";
-import type { Dustbin } from "@/lib/types";
+import { dustbins, complaintsData } from "@/lib/mock-data";
+import type { Dustbin, Complaint } from "@/lib/types";
 import { MapView } from "@/components/map-view";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DustbinDetails } from "@/components/dustbin-details";
@@ -11,6 +11,15 @@ import { AnalyticsCharts } from "@/components/analytics-charts";
 
 export function MunicipalityDashboard() {
   const [selectedDustbin, setSelectedDustbin] = useState<Dustbin | null>(dustbins[0] || null);
+  const [complaints, setComplaints] = useState<Complaint[]>(complaintsData);
+
+  const handleResolveComplaint = (complaintId: string) => {
+    setComplaints(prevComplaints =>
+      prevComplaints.map(c =>
+        c.id === complaintId ? { ...c, status: 'Resolved' } : c
+      )
+    );
+  };
   
   return (
     <div className="flex h-[calc(100vh-4rem)] border-t">
@@ -23,7 +32,11 @@ export function MunicipalityDashboard() {
           </TabsList>
           <div className="flex-1 overflow-y-auto">
             <TabsContent value="details">
-              <DustbinDetails dustbin={selectedDustbin} />
+              <DustbinDetails 
+                dustbin={selectedDustbin}
+                complaints={complaints}
+                onResolveComplaint={handleResolveComplaint}
+              />
             </TabsContent>
             <TabsContent value="ai-route">
               <RouteOptimization />

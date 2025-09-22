@@ -1,18 +1,19 @@
-import type { Dustbin } from "@/lib/types";
+import type { Dustbin, Complaint } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { formatDistanceToNow } from "date-fns";
 import { MapPin, AlertCircle, Clock, Trash2, Truck, MessageSquare, CheckCircle } from "lucide-react";
 import { Button } from "./ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { complaintsData } from "@/lib/mock-data";
 import { Badge } from "./ui/badge";
 
 type DustbinDetailsProps = {
   dustbin: Dustbin | null;
+  complaints: Complaint[];
+  onResolveComplaint: (complaintId: string) => void;
 };
 
-export function DustbinDetails({ dustbin }: DustbinDetailsProps) {
+export function DustbinDetails({ dustbin, complaints, onResolveComplaint }: DustbinDetailsProps) {
   const { toast } = useToast();
 
   if (!dustbin) {
@@ -23,15 +24,23 @@ export function DustbinDetails({ dustbin }: DustbinDetailsProps) {
     );
   }
 
-  const isOverflowing = dustbin.fillLevel >= 80;
-  const dustbinComplaints = complaintsData.filter(c => c.dustbinId === dustbin.id);
-
   const handleDispatch = () => {
     toast({
       title: "Truck Dispatched",
       description: `A collection truck has been dispatched to Dustbin ${dustbin.id}.`,
     });
   }
+
+  const handleResolve = (complaintId: string) => {
+    onResolveComplaint(complaintId);
+    toast({
+      title: "Complaint Resolved",
+      description: "The complaint has been marked as resolved.",
+    });
+  };
+
+  const isOverflowing = dustbin.fillLevel >= 80;
+  const dustbinComplaints = complaints.filter(c => c.dustbinId === dustbin.id);
 
   return (
     <div className="p-4 space-y-4">
@@ -93,7 +102,7 @@ export function DustbinDetails({ dustbin }: DustbinDetailsProps) {
                     </div>
                    
                     {c.status === 'Pending' && (
-                        <Button size="sm" variant="outline">
+                        <Button size="sm" variant="outline" onClick={() => handleResolve(c.id)}>
                             <CheckCircle className="mr-2 h-4 w-4"/>
                             Mark as Resolved
                         </Button>
