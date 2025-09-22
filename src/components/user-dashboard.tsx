@@ -34,14 +34,18 @@ import { currentUser, leaderboardData } from "@/lib/mock-data";
 import { QrCode, Star, Trophy, Trash2, Send, Award } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { Input } from "./ui/input";
 
 export function UserDashboard() {
   const { toast } = useToast();
   const [scans, setScans] = useState(currentUser.scansToday);
   const [points, setPoints] = useState(currentUser.points);
-  const [fillLevel, setFillLevel] = useState(0);
+  const [fillLevel, setFillLevel] = useState<number | null>(null);
 
   useEffect(() => {
+    // Set initial value on client only
+    setFillLevel(Math.floor(Math.random() * 101));
+
     // Simulate real-time fill level updates
     const interval = setInterval(() => {
       setFillLevel(Math.floor(Math.random() * 101));
@@ -86,11 +90,11 @@ export function UserDashboard() {
             <Trash2 className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{fillLevel}%</div>
+            <div className="text-2xl font-bold">{fillLevel !== null ? `${fillLevel}%` : 'Loading...'}</div>
             <p className="text-xs text-muted-foreground">
               DB-002 on 456 Oak Ave
             </p>
-            <Progress value={fillLevel} className="mt-4" />
+            {fillLevel !== null && <Progress value={fillLevel} className="mt-4" />}
           </CardContent>
         </Card>
 
