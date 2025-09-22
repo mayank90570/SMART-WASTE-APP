@@ -12,7 +12,7 @@ import { AnalyticsCharts } from "@/components/analytics-charts";
 
 export function MunicipalityDashboard() {
   const [dustbins] = useState<Dustbin[]>(initialDustbins);
-  const [selectedDustbin, setSelectedDustbin] = useState<Dustbin | null>(initialDustbins[0] || null);
+  const [selectedDustbin, setSelectedDustbin] = useState<Dustbin | null>(dustbins[0] || null);
   const [complaints, setComplaints] = useState<Complaint[]>(initialComplaints);
   const [optimizedRoute, setOptimizedRoute] = useState<OptimizeRoutesOutput['optimizedRoute'] | null>(null);
 
@@ -41,7 +41,7 @@ export function MunicipalityDashboard() {
             <TabsContent value="details">
               <DustbinDetails 
                 dustbin={selectedDustbin}
-                complaints={complaints.filter(c => c.dustbinId === selectedDustbin?.id)}
+                complaints={complaints.filter(c => c.status === 'Pending')}
                 onResolveComplaint={handleResolveComplaint}
               />
             </TabsContent>
