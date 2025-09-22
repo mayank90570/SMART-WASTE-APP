@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { dustbins, complaintsData } from "@/lib/mock-data";
+import { dustbins as initialDustbins, complaintsData as initialComplaints } from "@/lib/mock-data";
 import type { Dustbin, Complaint } from "@/lib/types";
 import { MapView } from "@/components/map-view";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -10,8 +10,9 @@ import { RouteOptimization } from "@/components/route-optimization";
 import { AnalyticsCharts } from "@/components/analytics-charts";
 
 export function MunicipalityDashboard() {
-  const [selectedDustbin, setSelectedDustbin] = useState<Dustbin | null>(dustbins[0] || null);
-  const [complaints, setComplaints] = useState<Complaint[]>(complaintsData);
+  const [dustbins, setDustbins] = useState<Dustbin[]>(initialDustbins);
+  const [selectedDustbin, setSelectedDustbin] = useState<Dustbin | null>(initialDustbins[0] || null);
+  const [complaints, setComplaints] = useState<Complaint[]>(initialComplaints);
 
   const handleResolveComplaint = (complaintId: string) => {
     setComplaints(prevComplaints =>
@@ -19,6 +20,10 @@ export function MunicipalityDashboard() {
         c.id === complaintId ? { ...c, status: 'Resolved' } : c
       )
     );
+  };
+
+  const handleSelectDustbin = (dustbin: Dustbin) => {
+    setSelectedDustbin(dustbin);
   };
   
   return (
@@ -50,7 +55,7 @@ export function MunicipalityDashboard() {
       <div className="flex-1 relative">
         <MapView 
           dustbins={dustbins}
-          onMarkerClick={setSelectedDustbin}
+          onMarkerClick={handleSelectDustbin}
           selectedDustbin={selectedDustbin}
           optimizedRoute={null} // This can be wired up to the RouteOptimization component state
         />
