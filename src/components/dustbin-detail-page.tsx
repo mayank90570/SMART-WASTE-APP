@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from './ui/
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { useToast } from '@/hooks/use-toast';
-import { AlertCircle, CheckCircle, Trash2 } from 'lucide-react';
+import { AlertCircle, CheckCircle, Trash2, Truck } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer } from "recharts";
 import {
   ChartContainer,
@@ -67,6 +67,14 @@ export function DustbinDetailPage({ dustbin, initialComplaints }: DustbinDetailP
         });
     }
 
+    const handleDispatchTruck = () => {
+        toast({
+            title: "Truck Dispatched",
+            description: `A collection truck has been dispatched to Dustbin ${dustbin.id}.`,
+        });
+    };
+
+
     return (
         <div className="container mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
             <h1 className="text-3xl font-bold text-primary">Dustbin {dustbin.id}</h1>
@@ -114,9 +122,17 @@ export function DustbinDetailPage({ dustbin, initialComplaints }: DustbinDetailP
                                 <span>Current Status</span>
                             </CardTitle>
                         </CardHeader>
-                        <CardContent>
-                            <div className="text-4xl font-bold">{dustbin.fillLevel}%</div>
-                            <p className="text-muted-foreground">Current Fill Level</p>
+                        <CardContent className="space-y-4">
+                            <div>
+                                <div className="text-4xl font-bold">{dustbin.fillLevel}%</div>
+                                <p className="text-muted-foreground">Current Fill Level</p>
+                            </div>
+                            {dustbin.fillLevel >= 80 && (
+                                <Button onClick={handleDispatchTruck} className="w-full">
+                                    <Truck className="mr-2 h-4 w-4" />
+                                    Dispatch Truck
+                                </Button>
+                            )}
                         </CardContent>
                     </Card>
 
