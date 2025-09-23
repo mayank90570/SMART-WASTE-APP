@@ -13,11 +13,6 @@ type MapViewProps = {
   optimizedRoute: OptimizeRoutesOutput['optimizedRoute'] | null;
 };
 
-const getPinColor = (fillLevel: number) => {
-  if (fillLevel >= 80) return "/icons/pin-red.svg";
-  if (fillLevel >= 50) return "/icons/pin-yellow.svg";
-  return "/icons/pin-green.svg";
-};
 
 export function MapView({ dustbins, onMarkerClick, selectedDustbin, optimizedRoute }: MapViewProps) {
   const [apiKey, setApiKey] = useState<string | undefined>(undefined);
@@ -50,7 +45,6 @@ export function MapView({ dustbins, onMarkerClick, selectedDustbin, optimizedRou
     );
   }
 
-  // A simple way to get the center of the map
   const center = dustbins.length > 0
     ? { lat: dustbins[0].location.lat, lng: dustbins[0].location.lng }
     : { lat: 34.052235, lng: -118.243683 };
@@ -58,8 +52,8 @@ export function MapView({ dustbins, onMarkerClick, selectedDustbin, optimizedRou
   return (
     <APIProvider apiKey={apiKey}>
       <Map
-        defaultCenter={center}
-        defaultZoom={14}
+        center={center}
+        zoom={15}
         mapId="ecotrack_map_light"
         gestureHandling={'greedy'}
         disableDefaultUI={true}
@@ -71,12 +65,11 @@ export function MapView({ dustbins, onMarkerClick, selectedDustbin, optimizedRou
             position={dustbin.location}
             onClick={() => onMarkerClick(dustbin)}
           >
-             <img 
-                src={getPinColor(dustbin.fillLevel)} 
-                alt={`${dustbin.fillLevel}% full`} 
-                width="32" 
-                height="32" 
-                className={`transition-transform duration-200 ${selectedDustbin?.id === dustbin.id ? 'scale-125' : 'scale-100'}`}
+            <Pin 
+                background={dustbin.fillLevel >= 80 ? '#ef4444' : dustbin.fillLevel >= 50 ? '#f59e0b' : '#22c55e'}
+                borderColor={dustbin.fillLevel >= 80 ? '#dc2626' : dustbin.fillLevel >= 50 ? '#d97706' : '#16a34a'}
+                glyphColor={"#FFFFFF"}
+                scale={selectedDustbin?.id === dustbin.id ? 1.2 : 1}
              />
           </AdvancedMarker>
         ))}

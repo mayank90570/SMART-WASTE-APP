@@ -1,67 +1,72 @@
 "use client";
 
-import { useState } from "react";
-import { dustbins as initialDustbins, complaintsData as initialComplaints } from "@/lib/mock-data";
-import type { Dustbin, Complaint } from "@/lib/types";
-import type { OptimizeRoutesOutput } from "@/ai/flows/optimize-garbage-collection-routes";
-import { MapView } from "@/components/map-view";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { DustbinDetails } from "@/components/dustbin-details";
-import { RouteOptimization } from "@/components/route-optimization";
-import { AnalyticsCharts } from "@/components/analytics-charts";
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { dustbins as allDustbins } from '@/lib/mock-data';
+import { Input } from '@/components/ui/input';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Progress } from '@/components/ui/progress';
+import { Search } from 'lucide-react';
 
 export function MunicipalityDashboard() {
-  const [dustbins] = useState<Dustbin[]>(initialDustbins);
-  const [selectedDustbin, setSelectedDustbin] = useState<Dustbin | null>(dustbins[0] || null);
-  const [complaints, setComplaints] = useState<Complaint[]>(initialComplaints);
-  const [optimizedRoute, setOptimizedRoute] = useState<OptimizeRoutesOutput['optimizedRoute'] | null>(null);
+    const [searchTerm, setSearchTerm] = useState('');
+    const router = useRouter();
 
-  const handleResolveComplaint = (complaintId: string) => {
-    setComplaints(prevComplaints =>
-      prevComplaints.map(c =>
-        c.id === complaintId ? { ...c, status: 'Resolved' } : c
-      )
+    const filteredDustbins = allDustbins.filter(dustbin =>
+        dustbin.id.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        dustbin.street.toLowerCase().includes(searchTerm.toLowerCase())
     );
-  };
 
-  const handleSelectDustbin = (dustbin: Dustbin) => {
-    setSelectedDustbin(dustbin);
-  };
-  
-  return (
-    <div className="flex h-[calc(100vh-4rem)] border-t">
-      <div className="w-full max-w-sm flex-shrink-0 border-r bg-card/50 overflow-y-auto">
-        <Tabs defaultValue="details" className="h-full flex flex-col">
-          <TabsList className="grid w-full grid-cols-3 m-2">
-            <TabsTrigger value="details">Details</TabsTrigger>
-            <TabsTrigger value="ai-route">AI Route</TabsTrigger>
-            <TabsTrigger value="analytics">Analytics</TabsTrigger>
-          </TabsList>
-          <div className="flex-1 overflow-y-auto">
-            <TabsContent value="details">
-              <DustbinDetails 
-                dustbin={selectedDustbin}
-                complaints={complaints.filter(c => c.status === 'Pending')}
-                onResolveComplaint={handleResolveComplaint}
-              />
-            </TabsContent>
-            <TabsContent value="ai-route">
-              <RouteOptimization onRouteGenerated={setOptimizedRoute} />
-            </TabsContent>
-            <TabsContent value="analytics">
-                <AnalyticsCharts />
-            </TabsContent>
-          </div>
-        </Tabs>
-      </div>
-      <div className="flex-1 relative">
-        <MapView 
-          dustbins={dustbins}
-          onMarkerClick={handleSelectDustbin}
-          selectedDustbin={selectedDustbin}
-          optimizedRoute={optimizedRoute}
-        />
-      </div>
-    </div>
-  );
+    const handleViewDetails = (dustbinId: string) => {
+        router.push(`/dashboard/municipality/${dustbinId}`);
+    };
+
+    return (
+        <div className="container mx-auto p-4 sm:p-6 lg:p-8">
+            <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-8">
+                <h1 className="text-3xl font-bold text-primary">Municipality Dashboard</h1>
+                <div className="relative w-full sm:max-w-xs">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                    <Input
+                        type="search"
+                        placeholder="Search by ID or Street..."
+                        className="pl-10"
+                        value={searchTerm}
+                        onChange={e => setSearchTerm(e.target.value)}
+                    />
+                </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                {filteredDustbins.map(dustbin => {
+                    const isOverflowing = dustbin.fillLevel >= 80;
+                    return (
+                        <Card key={dustbin.id}>
+                            <CardHeader>
+                                <CardTitle>Dustbin {dustbin.id}</CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                                <div className="flex justify-between items-baseline mb-1">
+                                    <span className="text-sm font-medium">Fill Level</span>
+                                    <span className={`text-lg font-bold ${isOverflowing ? 'text-destructive' : ''}`}>{dustbin.fillLevel}%</span>
+                                </div>
+                                <Progress value={dustbin.fillLevel} className={isOverflowing ? '[&>div]:bg-destructive' : ''} />
+                            </CardContent>
+                            <CardFooter>
+                                <Button className="w-full" onClick={() => handleViewDetails(dustbin.id)}>
+                                    View Details
+                                </Button>
+                            </CardFooter>
+                        </Card>
+                    );
+                })}
+            </div>
+            {filteredDustbins.length === 0 && (
+                 <div className="text-center col-span-full py-16 text-muted-foreground">
+                    <p>No dustbins found matching your search.</p>
+                </div>
+            )}
+        </div>
+    );
 }
