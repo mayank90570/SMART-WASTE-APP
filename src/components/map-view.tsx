@@ -1,6 +1,6 @@
 "use client";
 
-import { APIProvider, Map, AdvancedMarker, Pin } from "@vis.gl/react-google-maps";
+import { APIProvider, Map, AdvancedMarker, Pin, useMap } from "@vis.gl/react-google-maps";
 import { useEffect, useState } from "react";
 import type { Dustbin } from "@/lib/types";
 import { Polyline } from "@/components/polyline";
@@ -13,6 +13,44 @@ type MapViewProps = {
   optimizedRoute: OptimizeRoutesOutput['optimizedRoute'] | null;
 };
 
+const MapContent = ({ dustbins, onMarkerClick, selectedDustbin, optimizedRoute }: MapViewProps) => {
+    const map = useMap();
+    const [isMapReady, setIsMapReady] = useState(false);
+
+    useEffect(() => {
+        if (map) {
+            // Give the map a moment to be fully interactive
+            const timer = setTimeout(() => setIsMapReady(true), 100);
+            return () => clearTimeout(timer);
+        }
+    }, [map]);
+
+
+    return (
+        <>
+            {isMapReady && dustbins.map((dustbin) => (
+              <AdvancedMarker
+                key={dustbin.id}
+                position={dustbin.location}
+                onClick={() => onMarkerClick(dustbin)}
+              >
+                <Pin
+                    background={dustbin.fillLevel >= 80 ? '#ef4444' : dustbin.fillLevel >= 50 ? '#f59e0b' : '#22c55e'}
+                    borderColor={dustbin.fillLevel >= 80 ? '#dc2626' : dustbin.fillLevel >= 50 ? '#d97706' : '#16a34a'}
+                    glyphColor={"#FFFFFF"}
+                    scale={selectedDustbin?.id === dustbin.id ? 1.2 : 1}
+                 />
+              </AdvancedMarker>
+            ))}
+
+            {isMapReady && optimizedRoute && (
+                <Polyline
+                    path={optimizedRoute.map(stop => ({ lat: stop.latitude, lng: stop.longitude }))}
+                />
+            )}
+        </>
+    )
+}
 
 export function MapView({ dustbins, onMarkerClick, selectedDustbin, optimizedRoute }: MapViewProps) {
   const [apiKey, setApiKey] = useState<string | undefined>(undefined);
@@ -48,7 +86,7 @@ export function MapView({ dustbins, onMarkerClick, selectedDustbin, optimizedRou
   const center = dustbins.length > 0
     ? { lat: dustbins[0].location.lat, lng: dustbins[0].location.lng }
     : { lat: 34.052235, lng: -118.243683 };
-    
+
   return (
     <APIProvider apiKey={apiKey}>
       <Map
@@ -59,26 +97,12 @@ export function MapView({ dustbins, onMarkerClick, selectedDustbin, optimizedRou
         disableDefaultUI={true}
         className="w-full h-full"
       >
-        {dustbins.map((dustbin) => (
-          <AdvancedMarker
-            key={dustbin.id}
-            position={dustbin.location}
-            onClick={() => onMarkerClick(dustbin)}
-          >
-            <Pin 
-                background={dustbin.fillLevel >= 80 ? '#ef4444' : dustbin.fillLevel >= 50 ? '#f59e0b' : '#22c55e'}
-                borderColor={dustbin.fillLevel >= 80 ? '#dc2626' : dustbin.fillLevel >= 50 ? '#d97706' : '#16a34a'}
-                glyphColor={"#FFFFFF"}
-                scale={selectedDustbin?.id === dustbin.id ? 1.2 : 1}
-             />
-          </AdvancedMarker>
-        ))}
-
-        {optimizedRoute && (
-            <Polyline 
-                path={optimizedRoute.map(stop => ({ lat: stop.latitude, lng: stop.longitude }))}
-            />
-        )}
+        <MapContent
+            dustbins={dustbins}
+            onMarkerClick={onMarkerClick}
+            selectedDustbin={selectedDustbin}
+            optimizedRoute={optimizedRoute}
+        />
       </Map>
     </APIProvider>
   );
