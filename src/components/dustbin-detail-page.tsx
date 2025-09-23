@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { Dustbin, Complaint } from "@/lib/types";
 import { MapView } from './map-view';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from './ui/card';
@@ -15,6 +15,7 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 import { addDays, format } from 'date-fns';
+import { complaintsData as allComplaintsData } from '@/lib/mock-data';
 
 const generateFillLevelData = () => {
     return Array.from({ length: 7 }, (_, i) => ({
@@ -40,18 +41,20 @@ export function DustbinDetailPage({ dustbin, initialComplaints }: DustbinDetailP
     const { toast } = useToast();
     const fillLevelData = generateFillLevelData();
 
-    // This will now listen for changes in the initialComplaints prop
-    useState(() => {
-        setComplaints(initialComplaints);
-    });
+    // This effect ensures the component re-renders if the underlying mock data changes.
+    useEffect(() => {
+        setComplaints(allComplaintsData.filter(c => c.dustbinId === dustbin.id));
+    }, [dustbin.id, initialComplaints]); // Dependency on initialComplaints to re-trigger if needed.
 
     const handleResolve = (complaintId: string) => {
-        setComplaints(prev => prev.map(c => c.id === complaintId ? { ...c, status: 'Resolved' } : c));
-        // In a real app, you would also update the source data (e.g., via API call)
-        const complaintIndex = initialComplaints.findIndex(c => c.id === complaintId);
+        const complaintIndex = allComplaintsData.findIndex(c => c.id === complaintId);
         if (complaintIndex !== -1) {
-            initialComplaints[complaintIndex].status = 'Resolved';
+            allComplaintsData[complaintIndex].status = 'Resolved';
         }
+
+        // Force a re-render by creating a new array from the updated data
+        setComplaints(allComplaintsData.filter(c => c.dustbinId === dustbin.id));
+        
         toast({
             title: "Complaint Resolved",
             description: `Complaint ${complaintId} has been marked as resolved.`,
