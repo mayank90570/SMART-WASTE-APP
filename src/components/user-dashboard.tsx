@@ -117,9 +117,13 @@ export function UserDashboard() {
       setPoints(newPoints);
       
       setLeaderboard(prevLeaderboard => {
-        const updatedLeaderboard = prevLeaderboard.map(item => 
-          item.household === 'Your Household' ? { ...item, points: newPoints } : item
-        );
+        const userIndex = prevLeaderboard.findIndex(item => item.household === 'Your Household');
+        if (userIndex === -1) return prevLeaderboard; // Should not happen
+
+        const updatedLeaderboard = [...prevLeaderboard];
+        updatedLeaderboard[userIndex] = { ...updatedLeaderboard[userIndex], points: newPoints };
+
+        // Re-sort and update ranks
         updatedLeaderboard.sort((a, b) => b.points - a.points);
         return updatedLeaderboard.map((item, index) => ({ ...item, rank: index + 1 }));
       });
@@ -141,13 +145,19 @@ export function UserDashboard() {
       return;
     }
     
+    // In a real app, you'd likely get the nearest dustbin ID dynamically.
+    const dustbinToComplain = "DB-002"; 
+    
     const newComplaint = {
-      id: `C-00${complaintsData.length + 1}`,
-      dustbinId: "DB-002",
+      id: `C-${Date.now()}`,
+      dustbinId: dustbinToComplain,
       complaint: complaintText,
       status: 'Pending' as 'Pending' | 'Resolved',
     };
+    
+    // Update the shared mock data.
     complaintsData.push(newComplaint);
+    
     setComplaintText("");
 
     toast({
@@ -344,5 +354,3 @@ export function UserDashboard() {
     </div>
   );
 }
-
-    
