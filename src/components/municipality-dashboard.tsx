@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { dustbins as allDustbins } from '@/lib/mock-data';
 import { Input } from '@/components/ui/input';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Search } from 'lucide-react';
@@ -45,6 +45,7 @@ export function MunicipalityDashboard() {
                         <Card key={dustbin.id}>
                             <CardHeader>
                                 <CardTitle>Dustbin {dustbin.id}</CardTitle>
+                                <CardDescription>{dustbin.street}</CardDescription>
                             </CardHeader>
                             <CardContent>
                                 <div className="flex justify-between items-baseline mb-1">
