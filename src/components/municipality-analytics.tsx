@@ -24,8 +24,8 @@ const weeklyChartConfig = {
 };
 
 const compositionChartConfig = {
-    "Wet Waste": { label: "Wet Waste", color: "hsl(var(--chart-1))" },
-    "Dry Waste": { label: "Dry Waste", color: "hsl(var(--chart-2))" },
+    "Wet Waste": { label: "Wet Waste", color: "hsl(var(--chart-3))" },
+    "Dry Waste": { label: "Dry Waste", color: "hsl(var(--chart-5))" },
 };
 
 export function MunicipalityAnalytics() {

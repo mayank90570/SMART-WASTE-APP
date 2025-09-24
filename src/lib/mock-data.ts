@@ -110,8 +110,8 @@ export const leaderboardData = [
 
 export const analyticsData = {
     wasteComposition: [
-        { name: 'Wet Waste', value: 4500, fill: 'var(--color-chart-1)' },
-        { name: 'Dry Waste', value: 3200, fill: 'var(--color-chart-2)' },
+        { name: 'Wet Waste', value: 4500, fill: 'var(--color-chart-3)' },
+        { name: 'Dry Waste', value: 3200, fill: 'var(--color-chart-5)' },
     ],
     dailyCollection: Array.from({ length: 7 }, (_, i) => ({
         date: formatISO(addDays(new Date(), i - 6), { representation: 'date' }),
