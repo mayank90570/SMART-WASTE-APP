@@ -126,7 +126,6 @@ export const currentUser = {
 };
 
 export let complaintsData: Complaint[] = [
-    { id: 'C-001', dustbinId: 'DB-001', complaint: 'Dustbin is overflowing since yesterday.', status: 'Pending' as 'Pending' | 'Resolved', isCurrentUser: true },
     { id: 'C-002', dustbinId: 'DB-003', complaint: 'The lid is broken.', status: 'Pending' as 'Pending' | 'Resolved', isCurrentUser: false },
     { id: 'C-003', dustbinId: 'DB-003', complaint: 'Smell is unbearable.', status: 'Resolved' as 'Pending' | 'Resolved', isCurrentUser: false },
     { id: 'C-004', dustbinId: 'DB-007', complaint: 'Needs immediate collection.', status: 'Pending' as 'Pending' | 'Resolved', isCurrentUser: false },
