@@ -30,9 +30,9 @@ import type { Complaint } from "@/lib/types";
 // For demonstration, we'll just assign complaints to the current user.
 const getCurrentUserComplaints = () => {
     // In a real app, you'd filter by a userId.
-    // For now, let's show a subset of complaints.
-    const userDustbinIds = ['DB-001', 'DB-002', 'DB-003'];
-    return allComplaintsData.filter(c => userDustbinIds.includes(c.dustbinId));
+    // For this demo, we assume the initial complaints in mock-data belong to the user.
+    // New complaints are added to the global mock data, so we need to filter again.
+    return allComplaintsData.filter(c => c.isCurrentUser);
 }
 
 
@@ -58,10 +58,13 @@ export function UserComplaintsPage() {
       dustbinId: selectedDustbin,
       complaint: complaintText,
       status: 'Pending',
+      isCurrentUser: true, // Mark as current user's complaint
     };
     
+    // Add to the beginning of the shared mock data array
     allComplaintsData.unshift(newComplaint);
     
+    // Re-filter to get the updated list of the user's complaints
     setComplaints(getCurrentUserComplaints());
     setComplaintText("");
 

@@ -22,4 +22,5 @@ export type Complaint = {
   dustbinId: string;
   complaint: string;
   status: 'Pending' | 'Resolved';
+  isCurrentUser?: boolean;
 };

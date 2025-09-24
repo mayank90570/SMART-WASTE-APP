@@ -1,5 +1,5 @@
 import { addDays, subHours, formatISO } from 'date-fns';
-import type { Dustbin } from './types';
+import type { Dustbin, Complaint } from './types';
 
 export const dustbins: Dustbin[] = [
   {
@@ -125,12 +125,12 @@ export const currentUser = {
   scansToday: 0
 };
 
-export let complaintsData = [
-    { id: 'C-001', dustbinId: 'DB-001', complaint: 'Dustbin is overflowing since yesterday.', status: 'Pending' as 'Pending' | 'Resolved' },
-    { id: 'C-002', dustbinId: 'DB-003', complaint: 'The lid is broken.', status: 'Pending' as 'Pending' | 'Resolved' },
-    { id: 'C-003', dustbinId: 'DB-003', complaint: 'Smell is unbearable.', status: 'Resolved' as 'Pending' | 'Resolved' },
-    { id: 'C-004', dustbinId: 'DB-007', complaint: 'Needs immediate collection.', status: 'Pending' as 'Pending' | 'Resolved' },
-    { id: 'C-005', dustbinId: 'DB-007', complaint: 'Animals are scattering the waste.', status: 'Pending' as 'Pending' | 'Resolved' },
-    { id: 'C-006', dustbinId: 'DB-007', complaint: 'Another complaint for DB-007.', status: 'Resolved' as 'Pending' | 'Resolved' },
-    { id: 'C-007', dustbinId: 'DB-011', complaint: 'The sensor seems to be faulty, it always shows full.', status: 'Pending' as 'Pending' | 'Resolved' },
+export let complaintsData: Complaint[] = [
+    { id: 'C-001', dustbinId: 'DB-001', complaint: 'Dustbin is overflowing since yesterday.', status: 'Pending' as 'Pending' | 'Resolved', isCurrentUser: true },
+    { id: 'C-002', dustbinId: 'DB-003', complaint: 'The lid is broken.', status: 'Pending' as 'Pending' | 'Resolved', isCurrentUser: false },
+    { id: 'C-003', dustbinId: 'DB-003', complaint: 'Smell is unbearable.', status: 'Resolved' as 'Pending' | 'Resolved', isCurrentUser: false },
+    { id: 'C-004', dustbinId: 'DB-007', complaint: 'Needs immediate collection.', status: 'Pending' as 'Pending' | 'Resolved', isCurrentUser: false },
+    { id: 'C-005', dustbinId: 'DB-007', complaint: 'Animals are scattering the waste.', status: 'Pending' as 'Pending' | 'Resolved', isCurrentUser: false },
+    { id: 'C-006', dustbinId: 'DB-002', complaint: 'My previous complaint was resolved quickly. Thank you!', status: 'Resolved' as 'Pending' | 'Resolved', isCurrentUser: true },
+    { id: 'C-007', dustbinId: 'DB-011', complaint: 'The sensor seems to be faulty, it always shows full.', status: 'Pending' as 'Pending' | 'Resolved', isCurrentUser: false },
 ];
