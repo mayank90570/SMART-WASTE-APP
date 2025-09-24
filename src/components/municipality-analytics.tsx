@@ -34,6 +34,10 @@ export function MunicipalityAnalytics() {
     date: format(new Date(d.date), 'MMM d'),
   }));
   const compositionData = analyticsData.wasteComposition;
+  const COLORS = [
+    "hsl(var(--chart-3))",
+    "hsl(var(--chart-5))"
+  ];
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
@@ -65,8 +69,8 @@ export function MunicipalityAnalytics() {
                  <PieChart>
                     <ChartTooltip content={<ChartTooltipContent hideLabel />} />
                     <Pie data={compositionData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} label>
-                       {compositionData.map((entry) => (
-                        <Cell key={`cell-${entry.name}`} fill={`var(--color-${entry.name.replace(/ /g, "-")})`} />
+                       {compositionData.map((entry, index) => (
+                        <Cell key={`cell-${entry.name}`} fill={COLORS[index % COLORS.length]} />
                       ))}
                     </Pie>
                 </PieChart>
