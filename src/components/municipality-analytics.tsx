@@ -34,7 +34,6 @@ export function MunicipalityAnalytics() {
     date: format(new Date(d.date), 'MMM d'),
   }));
   const compositionData = analyticsData.wasteComposition;
-  const totalWaste = compositionData.reduce((acc, curr) => acc + curr.value, 0);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
