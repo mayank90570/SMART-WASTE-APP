@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -28,17 +29,16 @@ import {
   DialogClose,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { currentUser, leaderboardData as initialLeaderboardData, complaintsData } from "@/lib/mock-data";
-import { QrCode, Star, Trophy, Trash2, Send, Award, CheckCircle } from "lucide-react";
+import { currentUser, leaderboardData as initialLeaderboardData } from "@/lib/mock-data";
+import { QrCode, Star, Trophy, Trash2, Send, Award, CheckCircle, FileText } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Input } from "./ui/input";
 import { Alert, AlertTitle, AlertDescription } from "./ui/alert";
 
 export function UserDashboard() {
   const { toast } = useToast();
+  const router = useRouter();
   const [scans, setScans] = useState(currentUser.scansToday);
   const [points, setPoints] = useState(currentUser.points);
   const [leaderboard, setLeaderboard] = useState(initialLeaderboardData);
@@ -48,7 +48,6 @@ export function UserDashboard() {
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const [scanCompleted, setScanCompleted] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [complaintText, setComplaintText] = useState("");
 
 
   useEffect(() => {
@@ -134,37 +133,6 @@ export function UserDashboard() {
       });
     }
   };
-
-  const handleComplaintSubmit = () => {
-     if (complaintText.trim() === "") {
-      toast({
-        variant: "destructive",
-        title: "Empty Complaint",
-        description: "Please describe the issue before submitting.",
-      });
-      return;
-    }
-    
-    // In a real app, you'd likely get the nearest dustbin ID dynamically.
-    const dustbinToComplain = "DB-002"; 
-    
-    const newComplaint = {
-      id: `C-${Date.now()}`,
-      dustbinId: dustbinToComplain,
-      complaint: complaintText,
-      status: 'Pending' as 'Pending' | 'Resolved',
-    };
-    
-    // Update the shared mock data.
-    complaintsData.push(newComplaint);
-    
-    setComplaintText("");
-
-    toast({
-      title: "Complaint Submitted",
-      description: "Thank you for your feedback. We will look into it shortly.",
-    });
-  }
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
@@ -302,9 +270,9 @@ export function UserDashboard() {
            <CardHeader>
              <div className="flex items-center gap-2">
                 <Award className="h-5 w-5 text-primary" />
-                <CardTitle>Rewards</CardTitle>
+                <CardTitle>Rewards & Feedback</CardTitle>
              </div>
-            <CardDescription>Redeem your points for exciting rewards!</CardDescription>
+            <CardDescription>Redeem points and report issues.</CardDescription>
           </CardHeader>
           <CardContent>
              <div className="text-center text-muted-foreground p-4">
@@ -312,42 +280,9 @@ export function UserDashboard() {
              </div>
           </CardContent>
           <div className="p-6 pt-0">
-            <Dialog>
-              <DialogTrigger asChild>
-                <Button variant="outline" className="w-full">
-                  <Send className="mr-2 h-4 w-4" /> Submit a Complaint
-                </Button>
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>Submit a Complaint</DialogTitle>
-                  <DialogDescription>
-                    Spotted an issue? Let us know. The dustbin ID is pre-filled for you.
-                  </DialogDescription>
-                </DialogHeader>
-                <div className="grid gap-4 py-4">
-                   <div className="grid gap-2">
-                       <label htmlFor="dustbin-id">Dustbin ID</label>
-                       <Input id="dustbin-id" defaultValue="DB-002" readOnly />
-                   </div>
-                   <div className="grid gap-2">
-                        <label htmlFor="complaint">Complaint Details</label>
-                        <Textarea 
-                          id="complaint" 
-                          placeholder="Please describe the issue in detail." 
-                          rows={4} 
-                          value={complaintText}
-                          onChange={(e) => setComplaintText(e.target.value)}
-                        />
-                   </div>
-                </div>
-                <DialogFooter>
-                  <DialogClose asChild>
-                    <Button type="submit" onClick={handleComplaintSubmit}>Submit Complaint</Button>
-                  </DialogClose>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
+            <Button variant="outline" className="w-full" onClick={() => router.push('/dashboard/user/complaints')}>
+              <FileText className="mr-2 h-4 w-4" /> View/Submit Complaints
+            </Button>
            </div>
         </Card>
       </div>

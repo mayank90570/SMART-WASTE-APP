@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,8 +12,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Leaf, LogOut, Moon, Sun } from 'lucide-react';
+import { Leaf, LogOut, Moon, Sun, LayoutDashboard, FileText } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { cn } from '@/lib/utils';
 
 // A simple theme toggle for demonstration purposes.
 // In a real app, this would use React Context and persist the theme.
@@ -21,10 +22,40 @@ const toggleTheme = () => {
   document.documentElement.classList.toggle('dark');
 };
 
+const UserNav = () => {
+    const pathname = usePathname();
+    return (
+        <nav className="flex items-center space-x-2 lg:space-x-4">
+            <Link
+                href="/dashboard/user"
+                className={cn(
+                    "text-sm font-medium transition-colors hover:text-primary",
+                    pathname === "/dashboard/user" ? "text-primary" : "text-muted-foreground"
+                )}
+            >
+                <LayoutDashboard className="h-4 w-4 mr-2 inline-block" />
+                Dashboard
+            </Link>
+            <Link
+                href="/dashboard/user/complaints"
+                className={cn(
+                    "text-sm font-medium transition-colors hover:text-primary",
+                    pathname === "/dashboard/user/complaints" ? "text-primary" : "text-muted-foreground"
+                )}
+            >
+                 <FileText className="h-4 w-4 mr-2 inline-block" />
+                Complaints
+            </Link>
+        </nav>
+    )
+}
 
 export function Header() {
   const router = useRouter();
+  const pathname = usePathname();
   const avatar = PlaceHolderImages.find(img => img.id === 'current-user-avatar');
+  
+  const isUserDashboard = pathname.startsWith('/dashboard/user');
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -35,7 +66,12 @@ export function Header() {
             <span className="text-lg">EcoTrack</span>
           </Link>
         </div>
-        <div className="flex flex-1 items-center justify-end space-x-2">
+
+        <div className="flex-1">
+            {isUserDashboard && <UserNav />}
+        </div>
+        
+        <div className="flex items-center justify-end space-x-2">
           <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle theme">
             <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
             <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
