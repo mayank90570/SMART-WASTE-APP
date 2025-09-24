@@ -103,7 +103,7 @@ export const dustbins: Dustbin[] = [
 export const leaderboardData = [
   { rank: 1, household: 'The Greens', points: 1250, avatarId: 'user-avatar-1' },
   { rank: 2, household: 'Eco Warriors', points: 1180, avatarId: 'user-avatar-2' },
-  { rank: 3, household: 'Your Household', points: 1150, avatarId: 'current-user-avatar' },
+  { rank: 3, household: 'Your Household', points: 100, avatarId: 'current-user-avatar' },
   { rank: 4, household: 'Recycle Rovers', points: 1050, avatarId: 'user-avatar-3' },
   { rank: 5, household: 'Planet Protectors', points: 980, avatarId: 'user-avatar-4' },
 ];
@@ -121,7 +121,7 @@ export const analyticsData = {
 
 export const currentUser = {
   name: 'Alex Doe',
-  points: 1150,
+  points: 100,
   scansToday: 0
 };
 
