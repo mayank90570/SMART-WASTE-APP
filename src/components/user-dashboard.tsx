@@ -278,7 +278,7 @@ export function UserDashboard() {
                 {leaderboard.map((item) => {
                   const avatar = PlaceHolderImages.find(img => img.id === item.avatarId);
                   return (
-                    <TableRow key={item.rank} className={item.household === 'Your Household' ? 'bg-accent/20' : ''}>
+                    <TableRow key={item.household} className={item.household === 'Your Household' ? 'bg-accent/20' : ''}>
                       <TableCell className="font-medium">{item.rank}</TableCell>
                       <TableCell>
                         <div className="flex items-center gap-3">
