@@ -101,17 +101,17 @@ export const dustbins: Dustbin[] = [
 ];
 
 export const leaderboardData = [
-  { rank: 1, household: 'The Greens', points: 1250, avatarId: 'user-avatar-1' },
-  { rank: 2, household: 'Eco Warriors', points: 1180, avatarId: 'user-avatar-2' },
-  { rank: 3, household: 'Your Household', points: 100, avatarId: 'current-user-avatar' },
-  { rank: 4, household: 'Recycle Rovers', points: 1050, avatarId: 'user-avatar-3' },
-  { rank: 5, household: 'Planet Protectors', points: 980, avatarId: 'user-avatar-4' },
+  { rank: 1, household: 'The Greens', points: 100, avatarId: 'user-avatar-1' },
+  { rank: 1, household: 'Eco Warriors', points: 100, avatarId: 'user-avatar-2' },
+  { rank: 1, household: 'Your Household', points: 100, avatarId: 'current-user-avatar' },
+  { rank: 1, household: 'Recycle Rovers', points: 100, avatarId: 'user-avatar-3' },
+  { rank: 1, household: 'Planet Protectors', points: 100, avatarId: 'user-avatar-4' },
 ];
 
 export const analyticsData = {
     wasteComposition: [
-        { name: 'Wet Waste', value: 4500, fill: 'var(--color-chart-3)' },
-        { name: 'Dry Waste', value: 3200, fill: 'var(--color-chart-5)' },
+        { name: 'Wet Waste', value: 4500 },
+        { name: 'Dry Waste', value: 3200 },
     ],
     dailyCollection: Array.from({ length: 7 }, (_, i) => ({
         date: formatISO(addDays(new Date(), i - 6), { representation: 'date' }),
