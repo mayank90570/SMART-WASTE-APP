@@ -27,11 +27,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import type { Complaint } from "@/lib/types";
 
 const getCurrentUserComplaints = () => {
+    // This function filters the global list to get only the current user's complaints
     return allComplaintsData.filter(c => c.isCurrentUser);
 }
 
 export function UserComplaintsPage() {
   const { toast } = useToast();
+  // State is now correctly initialized with only the user's complaints
   const [complaints, setComplaints] = useState<Complaint[]>(getCurrentUserComplaints());
   const [complaintText, setComplaintText] = useState("");
   const [selectedDustbin, setSelectedDustbin] = useState<string>('DB-002');
@@ -52,11 +54,13 @@ export function UserComplaintsPage() {
       dustbinId: selectedDustbin,
       complaint: complaintText,
       status: 'Pending',
-      isCurrentUser: true,
+      isCurrentUser: true, // Ensures new complaints are marked as the user's
     };
     
+    // Add to the master list
     allComplaintsData.unshift(newComplaint);
     
+    // Update the local state with the filtered list
     setComplaints(getCurrentUserComplaints());
     setComplaintText("");
 
