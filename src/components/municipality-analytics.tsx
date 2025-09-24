@@ -53,7 +53,7 @@ export function MunicipalityAnalytics() {
               <XAxis dataKey="date" tickLine={false} axisLine={false} />
               <YAxis unit="kg" tickLine={false} axisLine={false} />
               <ChartTooltip content={<ChartTooltipContent />} />
-              <Bar dataKey="Waste Collected" fill="var(--color-Waste Collected)" radius={4} />
+              <Bar dataKey="Waste Collected" fill="hsl(var(--primary))" radius={4} />
             </BarChart>
           </ChartContainer>
         </CardContent>
