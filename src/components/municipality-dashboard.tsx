@@ -8,6 +8,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription }
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Search } from 'lucide-react';
+import { MunicipalityAnalytics } from './municipality-analytics';
 
 export function MunicipalityDashboard() {
     const [searchTerm, setSearchTerm] = useState('');
@@ -37,6 +38,8 @@ export function MunicipalityDashboard() {
                     />
                 </div>
             </div>
+
+            <MunicipalityAnalytics />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                 {filteredDustbins.map(dustbin => {

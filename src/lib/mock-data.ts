@@ -113,10 +113,9 @@ export const analyticsData = {
         { name: 'Wet Waste', value: 4500, fill: 'var(--color-chart-1)' },
         { name: 'Dry Waste', value: 3200, fill: 'var(--color-chart-2)' },
     ],
-    dailyStats: Array.from({ length: 7 }, (_, i) => ({
+    dailyCollection: Array.from({ length: 7 }, (_, i) => ({
         date: formatISO(addDays(new Date(), i - 6), { representation: 'date' }),
-        'Overflows': Math.floor(Math.random() * 5),
-        'Complaints': Math.floor(Math.random() * 8),
+        'Waste Collected': Math.floor(Math.random() * 2000) + 1000,
     }))
 };
 
@@ -126,7 +125,7 @@ export const currentUser = {
   scansToday: 0
 };
 
-export const complaintsData = [
+export let complaintsData = [
     { id: 'C-001', dustbinId: 'DB-001', complaint: 'Dustbin is overflowing since yesterday.', status: 'Pending' as 'Pending' | 'Resolved' },
     { id: 'C-002', dustbinId: 'DB-003', complaint: 'The lid is broken.', status: 'Pending' as 'Pending' | 'Resolved' },
     { id: 'C-003', dustbinId: 'DB-003', complaint: 'Smell is unbearable.', status: 'Resolved' as 'Pending' | 'Resolved' },
