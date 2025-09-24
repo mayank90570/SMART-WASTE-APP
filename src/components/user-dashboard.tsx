@@ -31,7 +31,7 @@ import {
 } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { currentUser, leaderboardData as initialLeaderboardData } from "@/lib/mock-data";
-import { QrCode, Star, Trophy, Trash2, Send, Award, CheckCircle, FileText } from "lucide-react";
+import { QrCode, Star, Trophy, Trash2, Award, CheckCircle, FileText } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Alert, AlertTitle, AlertDescription } from "./ui/alert";

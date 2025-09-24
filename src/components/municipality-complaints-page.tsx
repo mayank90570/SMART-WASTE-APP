@@ -8,7 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { FileText, CheckCircle, AlertCircle } from 'lucide-react';
+import { FileText, CheckCircle } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 
 export function MunicipalityComplaintsPage() {
@@ -17,11 +17,15 @@ export function MunicipalityComplaintsPage() {
     const { toast } = useToast();
 
     const handleResolve = (complaintId: string) => {
+        // Find the complaint in the master data list and update its status
         const complaintIndex = allComplaintsData.findIndex(c => c.id === complaintId);
         if (complaintIndex !== -1) {
             allComplaintsData[complaintIndex].status = 'Resolved';
         }
+        
+        // Create a new array to force a state update and re-render
         setComplaints([...allComplaintsData]);
+
         toast({
             title: "Complaint Resolved",
             description: `Complaint ${complaintId} has been marked as resolved.`,
