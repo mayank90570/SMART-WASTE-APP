@@ -66,8 +66,8 @@ export function MunicipalityAnalytics() {
                  <PieChart>
                     <ChartTooltip content={<ChartTooltipContent hideLabel />} />
                     <Pie data={compositionData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} label>
-                       {compositionData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.fill} />
+                       {compositionData.map((entry) => (
+                        <Cell key={`cell-${entry.name}`} fill={`var(--color-${entry.name.replace(/ /g, "-")})`} />
                       ))}
                     </Pie>
                 </PieChart>
