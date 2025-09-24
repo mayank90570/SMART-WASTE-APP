@@ -12,7 +12,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Leaf, LogOut, Moon, Sun, LayoutDashboard, FileText } from 'lucide-react';
+import { Leaf, LogOut, Moon, Sun, LayoutDashboard, FileText, BarChart2 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
 
@@ -44,6 +44,34 @@ const UserNav = () => {
                 )}
             >
                  <FileText className="h-4 w-4 mr-2 inline-block" />
+                My Complaints
+            </Link>
+        </nav>
+    )
+}
+
+const MunicipalityNav = () => {
+    const pathname = usePathname();
+    return (
+        <nav className="flex items-center space-x-2 lg:space-x-4">
+            <Link
+                href="/dashboard/municipality"
+                className={cn(
+                    "text-sm font-medium transition-colors hover:text-primary",
+                    pathname.startsWith("/dashboard/municipality") && !pathname.includes("complaints") ? "text-primary" : "text-muted-foreground"
+                )}
+            >
+                <BarChart2 className="h-4 w-4 mr-2 inline-block" />
+                Dashboard
+            </Link>
+            <Link
+                href="/dashboard/municipality/complaints"
+                className={cn(
+                    "text-sm font-medium transition-colors hover:text-primary",
+                    pathname === "/dashboard/municipality/complaints" ? "text-primary" : "text-muted-foreground"
+                )}
+            >
+                 <FileText className="h-4 w-4 mr-2 inline-block" />
                 Complaints
             </Link>
         </nav>
@@ -56,12 +84,13 @@ export function Header() {
   const avatar = PlaceHolderImages.find(img => img.id === 'current-user-avatar');
   
   const isUserDashboard = pathname.startsWith('/dashboard/user');
+  const isMunicipalityDashboard = pathname.startsWith('/dashboard/municipality');
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
         <div className="mr-4 flex">
-          <Link href="/dashboard/user" className="flex items-center gap-2 font-bold font-headline text-primary">
+          <Link href={isUserDashboard ? "/dashboard/user" : "/dashboard/municipality"} className="flex items-center gap-2 font-bold font-headline text-primary">
             <Leaf className="h-6 w-6" />
             <span className="text-lg">EcoTrack</span>
           </Link>
@@ -69,6 +98,7 @@ export function Header() {
 
         <div className="flex-1">
             {isUserDashboard && <UserNav />}
+            {isMunicipalityDashboard && <MunicipalityNav />}
         </div>
         
         <div className="flex items-center justify-end space-x-2">
@@ -88,9 +118,9 @@ export function Header() {
             <DropdownMenuContent className="w-56" align="end" forceMount>
               <DropdownMenuLabel className="font-normal">
                 <div className="flex flex-col space-y-1">
-                  <p className="text-sm font-medium leading-none">Alex Doe</p>
+                  <p className="text-sm font-medium leading-none">{isMunicipalityDashboard ? 'Municipality Admin' : 'Alex Doe'}</p>
                   <p className="text-xs leading-none text-muted-foreground">
-                    alex.doe@example.com
+                    {isMunicipalityDashboard ? 'admin@ecotrack.com' : 'alex.doe@example.com'}
                   </p>
                 </div>
               </DropdownMenuLabel>

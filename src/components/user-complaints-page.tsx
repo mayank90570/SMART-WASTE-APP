@@ -22,19 +22,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { complaintsData as allComplaintsData, dustbins } from "@/lib/mock-data";
 import { Send, FileText } from "lucide-react";
-import { Input } from "./ui/input";
 import { Badge } from "./ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import type { Complaint } from "@/lib/types";
 
-// For demonstration, we'll just assign complaints to the current user.
 const getCurrentUserComplaints = () => {
-    // In a real app, you'd filter by a userId.
-    // For this demo, we assume the initial complaints in mock-data belong to the user.
-    // New complaints are added to the global mock data, so we need to filter again.
     return allComplaintsData.filter(c => c.isCurrentUser);
 }
-
 
 export function UserComplaintsPage() {
   const { toast } = useToast();
@@ -58,13 +52,11 @@ export function UserComplaintsPage() {
       dustbinId: selectedDustbin,
       complaint: complaintText,
       status: 'Pending',
-      isCurrentUser: true, // Mark as current user's complaint
+      isCurrentUser: true,
     };
     
-    // Add to the beginning of the shared mock data array
     allComplaintsData.unshift(newComplaint);
     
-    // Re-filter to get the updated list of the user's complaints
     setComplaints(getCurrentUserComplaints());
     setComplaintText("");
 
@@ -86,7 +78,7 @@ export function UserComplaintsPage() {
                 <Card>
                     <CardHeader>
                         <CardTitle>Submit a New Complaint</CardTitle>
-                        <CardDescription>Spotted an issue? Let us know and we'll resolve it.</CardDescription>
+                        <CardDescription>Spotted an issue? Let us know.</CardDescription>
                     </CardHeader>
                     <CardContent className="grid gap-4">
                         <div className="grid gap-2">
@@ -127,7 +119,7 @@ export function UserComplaintsPage() {
         <div className="md:col-span-2">
            <Card>
             <CardHeader>
-                <CardTitle>Complaint History</CardTitle>
+                <CardTitle>My Complaint History</CardTitle>
                 <CardDescription>A list of your recently submitted complaints.</CardDescription>
             </CardHeader>
             <CardContent>
